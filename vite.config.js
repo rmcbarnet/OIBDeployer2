@@ -4,7 +4,7 @@ import { resolve } from 'path'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/', // Root path for custom domain
+  base: '/OIBDeployer2/', // Root path for custom domain
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
