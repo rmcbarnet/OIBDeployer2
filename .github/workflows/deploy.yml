@@ -8,6 +8,8 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    outputs:
+      pages_artifact: ${{ steps.pages_artifact.outputs.name }}
     
     permissions:
       contents: read
@@ -37,9 +39,14 @@ jobs:
     - name: Setup Pages
       uses: actions/configure-pages@v5
 
+    - name: Name Pages artifact
+      id: pages_artifact
+      run: echo "name=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+
     - name: Upload artifacts
       uses: actions/upload-pages-artifact@v3
       with:
+        name: ${{ steps.pages_artifact.outputs.name }}
         path: ./dist
       
   deploy:
@@ -57,10 +64,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Download artifact
-        uses: actions/download-artifact@v4
-        with:
-          path: ./dist
-
       - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.pages_artifact }}
