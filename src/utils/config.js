@@ -4,7 +4,7 @@ export const CONFIG = {
     msal: {
         clientId: import.meta.env.VITE_ENTRA_CLIENT_ID, // Use environment variable for client ID
         authority: 'https://login.microsoftonline.com/common', // Multi-tenant
-        redirectUri: window.location.origin, // Dynamic redirect URI
+        redirectUri: new URL(import.meta.env.BASE_URL, window.location.origin).href, // Dynamic redirect URI
         scopes: [
             'https://graph.microsoft.com/DeviceManagementConfiguration.ReadWrite.All'
         ],
